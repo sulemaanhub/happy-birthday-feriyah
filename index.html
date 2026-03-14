@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(270deg,#ff0080,#7928ca,#2af598,#ff8c00);
+background-size:800% 800%;
+animation:bgmove 12s infinite alternate;
+overflow:hidden;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+.start{
+position:absolute;
+text-align:center;
+color:white;
+}
+
+.start button{
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ffffff;
+color:#ff0080;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+.card{
+display:none;
+width:380px;
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,0.15);
+color:white;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+
+.title{
+font-size:35px;
+font-weight:bold;
+text-shadow:0 0 10px white;
+}
+
+.message{
+margin-top:10px;
+font-size:18px;
+}
+
+.slideshow{
+margin-top:20px;
+width:100%;
+height:240px;
+border-radius:15px;
+overflow:hidden;
+}
+
+.slideshow img{
+width:100%;
+height:240px;
+object-fit:cover;
+display:none;
+border-radius:15px;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:40px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+.heart{
+position:absolute;
+color:pink;
+font-size:20px;
+animation:heartfall 6s linear infinite;
+}
+
+@keyframes heartfall{
+0%{transform:translateY(-50px)}
+100%{transform:translateY(100vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="start">
+<h1 style="color:white;">🎉 Birthday Surprise 🎉</h1>
+<button onclick="start()">Start Surprise</button>
+</div>
+
+<div class="card" id="card">
+
+<div class="title" id="title"></div>
+<div class="message" id="message"></div>
+
+<div class="slideshow">
+
+<img src="FERI1.jpeg">
+<img src="FERI2.jpeg">
+<img src="FERI3.jpeg">
+<img src="FERI4.jpeg">
+<img src="FERI5.jpeg">
+<img src="FERI6.jpeg">
+<img src="FERI7.jpeg">
+<img src="FERI8.jpeg">
+<img src="FERI9.jpeg">
+<img src="FERI10.jpeg">
+
+</div>
+
+<h2>🎂🎉🎁</h2>
+
+</div>
+
+<audio id="music" loop>
+<source src="HBD.mpeg">
+</audio>
+
+<script>
+
+var name="FERIYAH";
+var message="Happy Birthday! May your life be filled with happiness, success and love 💖";
+
+document.getElementById("title").innerHTML="Happy Birthday "+name+" 🎉";
+document.getElementById("message").innerHTML=message;
+
+function start(){
+
+document.querySelector(".start").style.display="none";
+document.getElementById("card").style.display="block";
+
+document.getElementById("music").play();
+
+startSlideshow();
+createBalloons();
+createHearts();
+
+}
+
+var slideIndex=0;
+
+function startSlideshow(){
+
+var slides=document.querySelectorAll(".slideshow img");
+
+setInterval(function(){
+
+slides.forEach(function(s){s.style.display="none";});
+
+slideIndex++;
+
+if(slideIndex>slides.length){slideIndex=1;}
+
+slides[slideIndex-1].style.display="block";
+
+},1000);
+
+}
+
+function createBalloons(){
+
+for(var i=0;i<12;i++){
+
+var b=document.createElement("div");
+b.className="balloon";
+b.innerHTML="🎈";
+
+b.style.left=Math.random()*100+"%";
+b.style.animationDuration=(Math.random()*4+6)+"s";
+
+document.body.appendChild(b);
+
+}
+
+}
+
+function createHearts(){
+
+for(var i=0;i<25;i++){
+
+var h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(Math.random()*4+4)+"s";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
